@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Report an Item</h1>
+        <p>Fill out the details below</p>
+
+        <!-- Form for reporting items -->
+        <form action="/report" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 1rem; text-align: left;">
+            
+            <!-- Status Dropdown -->
+            <div>
+                <label style="color: #94a3b8; font-size: 0.9rem;">Status:</label>
+                <select name="type" style="width: 100%; padding: 0.8rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #334155; margin-top: 0.3rem;">
+                    <option value="Lost" {% if selected_type == 'Lost' %}selected{% endif %}>I Lost Something 🎒</option>
+                    <option value="Found" {% if selected_type == 'Found' %}selected{% endif %}>I Found Something ✨</option>
+                </select>
+            </div>
+
+            <!-- Item Name -->
+            <div>
+                <label style="color: #94a3b8; font-size: 0.9rem;">Item Name:</label>
+                <input type="text" name="title" placeholder="e.g. Blue Water Bottle" required style="width: 93%; padding: 0.8rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #334155; margin-top: 0.3rem;">
+            </div>
+
+            <!-- Image Upload -->
+            <div>
+                <label style="color: #94a3b8; font-size: 0.9rem;">Upload Photo 📷:</label>
+                <input type="file" name="photo" accept="image/*" style="width: 93%; padding: 0.8rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #334155; margin-top: 0.3rem;">
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label style="color: #94a3b8; font-size: 0.9rem;">Location:</label>
+                <input type="text" name="location" placeholder="e.g. Library 2nd Floor" required style="width: 93%; padding: 0.8rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #334155; margin-top: 0.3rem;">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label style="color: #94a3b8; font-size: 0.9rem;">Description & Contact Info:</label>
+                <textarea name="description" rows="3" placeholder="Provide details and how to reach you..." required style="width: 93%; padding: 0.8rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #334155; margin-top: 0.3rem;"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="card-btn" style="cursor: pointer; background: linear-gradient(135deg, #6366f1, #a855f7); border: none; margin-top: 1rem;">Submit Report</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('dashboard') }}" style="color: #38bdf8; text-decoration: none; font-size: 0.9rem;">← Back to Home</a>
+    </div>
+</body>
+</html>

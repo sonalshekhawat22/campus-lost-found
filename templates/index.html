@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="text-align: center; padding: 3rem 2rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Campus Lost & Found 🎒✨</h1>
+        <p style="color: #94a3b8; font-size: 1.1rem; margin-bottom: 2rem;">Find what you lost, return what you found.</p>
+        
+        <div class="menu-options">
+            <a href="{{ url_for('dashboard') }}" class="card-btn" style="background: linear-gradient(135deg, #6366f1, #a855f7); font-size: 1.2rem; padding: 1.2rem;">
+                Enter System 🚀
+            </a>
+        </div>
+    </div>
+</body>
+</html>

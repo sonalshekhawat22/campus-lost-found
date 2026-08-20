@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Campus Lost & Found</h1>
+        <p>Select an action below to get started</p>
+        
+        <div class="menu-options">
+            <a href="{{ url_for('browse') }}" class="card-btn">🔍 1. Browse Posts</a>
+            <a href="{{ url_for('report', item_type='Lost') }}" class="card-btn">🎒 2. You Lost Something</a>
+            <a href="{{ url_for('report', item_type='Found') }}" class="card-btn">✨ 3. You Found Something</a>
+        </div>
+    </div>
+</body>
+</html>
